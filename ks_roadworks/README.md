@@ -24,6 +24,43 @@ See [CHANGELOGS.md](CHANGELOGS.md) for release history.
 3. Make sure the `roadworks` job exists in QBX.
 4. Restart the server or run `ensure ks_roadworks`.
 
+## Adding the job to QBX and qbx_cityhall
+
+Jobs are defined in two places. Job names must be lower case.
+
+**1. Define the job and ranks** in `qbx_core/shared/jobs.lua` (the file that holds the ranks):
+
+```lua
+['roadworks'] = {
+    label = 'Roads Department',
+    defaultDuty = true,
+    offDutyPay = false,
+    grades = {
+        [0] = { name = 'Trainee', payment = 50 },
+        [1] = { name = 'Operator', payment = 75 },
+        [2] = { name = 'Foreman', payment = 100 },
+        [3] = { name = 'Supervisor', payment = 125 },
+        [4] = { name = 'Director', isboss = true, bankAuth = true, payment = 150 },
+    },
+},
+```
+
+Edit the labels, rank names and pay to suit your server. The resource only checks the job name (`Config.Job.name`) and duty status, so any ranks work. `requireDuty = true` needs the player on duty; `defaultDuty = true` puts new hires on duty.
+
+**2. Let players take it at City Hall** by adding it to the `employment.jobs` list in `qbx_cityhall/config/shared.lua`:
+
+```lua
+employment = {
+    enabled = true,
+    jobs = {
+        unemployed = 'Unemployed',
+        roadworks = 'Roads Department',
+    },
+},
+```
+
+The key must match the job name in `jobs.lua`; the value is the label shown in the menu. Skip this step if you want the job whitelisted (set by staff or a boss menu only). Restart `qbx_core` and `qbx_cityhall` (or the server) afterwards.
+
 ## How it works
 
 ### Player flow

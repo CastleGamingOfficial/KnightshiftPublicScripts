@@ -24,6 +24,45 @@ See [CHANGELOGS.md](CHANGELOGS.md) for release history.
 
 3. Add the `snowplow` job (or use `tow` / `trucker`) in QBX, unless `Config.Job.requireJob` is disabled.
 
+## Adding the jobs to QBX and qbx_cityhall
+
+Snowplow works with the `snowplow`, `tow` and `trucker` jobs (`Config.Job.allowedJobs`). Jobs are defined in two places, and names must be lower case.
+
+**1. Define the job and ranks** in `qbx_core/shared/jobs.lua` (the file that holds the ranks). `tow` and `trucker` already exist in default QBX, so only add `snowplow` unless you want to change them:
+
+```lua
+['snowplow'] = {
+    label = 'Snowplow Operations',
+    defaultDuty = true,
+    offDutyPay = false,
+    grades = {
+        [0] = { name = 'Trainee', payment = 50 },
+        [1] = { name = 'Operator', payment = 75 },
+        [2] = { name = 'Senior Operator', payment = 100 },
+        [3] = { name = 'Supervisor', payment = 125 },
+        [4] = { name = 'Manager', isboss = true, bankAuth = true, payment = 150 },
+    },
+},
+```
+
+Edit the labels, rank names and pay to suit your server. The resource only checks the job name and duty status, so any ranks work. `requireDuty = true` needs the player on duty; `defaultDuty = true` puts new hires on duty.
+
+**2. Let players take it at City Hall** by adding it to the `employment.jobs` list in `qbx_cityhall/config/shared.lua` (`tow` and `trucker` are normally listed already):
+
+```lua
+employment = {
+    enabled = true,
+    jobs = {
+        unemployed = 'Unemployed',
+        snowplow = 'Snowplow Operator',
+        tow = 'Tow Truck',
+        trucker = 'Trucker',
+    },
+},
+```
+
+The key must match the job name in `jobs.lua`; the value is the label shown in the menu. Remove an entry if you want that job whitelisted (set by staff or a boss menu only). To limit snowplow to specific jobs, edit `Config.Job.allowedJobs`. Restart `qbx_core` and `qbx_cityhall` (or the server) afterwards.
+
 ## How it works
 
 ### Player flow

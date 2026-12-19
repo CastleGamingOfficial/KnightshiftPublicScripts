@@ -9,6 +9,10 @@ Public FiveM resources for **Qbox/QBX** servers, built by KnightshiftRP.
 
 Each folder is a complete resource: copy it into your server's `resources` directory. See its README for requirements, setup and every config option, and its `CHANGELOGS.md` for history.
 
+## Jobs
+
+Each resource README has an "Adding the job" section with the `qbx_core` ranks and `qbx_cityhall` employment entries to copy.
+
 ## Set up for your server
 
 Server-specific values are marked `YOUR INFO HERE`. Search for that text and replace it with your own details:
