@@ -87,6 +87,53 @@ The key must match the job name in `jobs.lua`; the value is the label shown in t
 
 Vehicles include the GTA construction dump truck, bulldozer, tipper, cement mixer, and utility trucks.
 
+## Customizing depots, vehicles, contracts and areas
+
+Everything below lives in `config/shared.lua`. Edit the file, save, then run `ensure ks_roadworks` (or restart the server). Each entry is a plain Lua table: copy an existing block to add one, delete a block to remove one. Every `id` must be unique.
+
+### Depot locations (`Config.Depots`)
+
+```lua
+{
+    id = 'ls_roadworks',                              -- unique id
+    label = 'LS Roadworks Depot',                     -- name shown on the map and menu
+    pedCoords = vector4(153.00, -3211.68, 5.91, 274.5), -- where the depot ped/interaction stands (x, y, z, heading)
+    vehicleSpawn = vector4(141.12, -3204.31, 5.85, 267.5), -- where the work vehicle appears
+    pedModel = 's_m_y_construct_01',                  -- any ped model
+},
+```
+
+To move a depot, stand where you want it in-game, copy your coordinates (for example with `/coords` or `/vector4` from your dev tools), and paste them into `pedCoords` and `vehicleSpawn`. Keep the spawn point clear of walls and other objects, a few metres from the ped. Players must return to the depot they started from to finish a shift.
+
+### Usable vehicles (`Config.Vehicles`)
+
+```lua
+{ model = 'dump', label = 'HVY Dump Truck', description = 'Vanilla GTA construction dump truck' },
+```
+
+`model` is the spawn name of any vehicle on your server (vanilla or addon). `label` and `description` appear in the vehicle menu. Add, remove or swap entries freely; the model must be streamed on your server.
+
+### Contracts and pay (`Config.Contracts`)
+
+Each contract has an `id`, `label`, `description`, `perTask` (paid for each completed task) and `completionBonus` (paid on returning to the depot). Change the numbers to balance pay for your economy.
+
+### Work areas and tasks (`Config.Areas`)
+
+Each area links to a contract with `contractId` and lists its `tasks`:
+
+```lua
+{ label = 'Patch pothole', coords = vector4(211.20, -865.20, 30.40, 0.0), duration = 9000 },
+```
+
+`coords` is where the marker appears, and `duration` is the task time in milliseconds. Add more tasks to lengthen a job, or add a new area block for a new part of the map. Set its `contractId` to an existing contract `id`.
+
+### Other options
+
+- `Config.Job`: job name, and whether the job and duty are required.
+- `Config.Limits`: how close players must be to tasks and depots, and the maximum shift length.
+- `Config.Blips`, `Config.HUD`, `Config.Controls`: map icons, the on-screen HUD and the interact key.
+- `Config.Props`: the `/roadworks` props menu command, limits, and which props are offered.
+
 ## Configuration
 
 All options are plain Lua tables you can edit without touching the scripts. Restart the resource (`ensure ks_roadworks`) after changes.

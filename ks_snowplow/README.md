@@ -110,6 +110,66 @@ The Snowplow ATV is reserved for sidewalk routes (not road routes, patrol, or bo
 | Angle plow left | `NUMPAD4` |
 | Angle plow right | `NUMPAD6` |
 
+## Customizing depots, vehicles, routes and bookings
+
+Everything below lives in `config/shared.lua` (payouts are in `config/server.lua`). Edit the file, save, then run `ensure ks_snowplow` (or restart the server). Each entry is a plain Lua table: copy an existing block to add one, delete a block to remove one. Every `id` must be unique.
+
+### Depot locations (`Config.Stations`)
+
+```lua
+{
+    id = 'ls_legion',                                  -- unique id
+    label = 'LS Snowplow Depot (Downtown)',            -- name shown on the map and menu
+    pedCoords = vector4(109.40, -1088.81, 29.30, 349.0), -- where the depot ped/target stands (x, y, z, heading)
+    vehicleSpawn = vector4(116.60, -1080.12, 29.19, 338.1), -- where the plow appears
+    pedModel = 's_m_y_construct_01',                   -- any ped model
+},
+```
+
+To move a depot, stand where you want it in-game, copy your coordinates (for example with `/coords` or `/vector4` from your dev tools), and paste them into `pedCoords` and `vehicleSpawn`. Keep the spawn point clear of walls and other objects. Add a block for a new depot. Operators can finish at any depot.
+
+### Usable vehicles (`Config.Vehicles`)
+
+```lua
+{ model = 'cxt1', label = 'HVY CXT Snowplow', description = 'Medium Commercial Utility Plow', plowExtra = 1, angleExtras = { left = 2, right = 3 } },
+```
+
+- `model` is the spawn name of any plow vehicle streamed on your server.
+- `label` and `description` appear in the vehicle menu.
+- `plowExtra` is the vehicle extra number that shows the plow blade, and `angleExtras` are the extras for the left and right angled blade. They depend on your vehicle pack. Leave them out if your model has a fixed plow.
+- If you swap in your own plow models, check their extras with a vehicle tool and set these numbers to match.
+- The sidewalk vehicle (`Config.Sidewalk`) must also be listed here.
+
+### Road routes (`Config.Routes`)
+
+```lua
+{
+    id = 'city_ls',
+    label = 'Downtown Los Santos & Vinewood',
+    description = 'Clear major avenues...',
+    maxSpeed = 55,           -- speed limit for this route (unit set by Config.Speed.useKmh)
+    points = { vector3(220.64, -1010.81, 29.22), vector3(307.47, -1033.60, 29.03) },
+},
+```
+
+`points` are the checkpoints, driven in order. They snap to the nearest road, so they only need to be roughly on the road. Add, remove or reorder points to change a route, or add a block for a new route.
+
+### Sidewalk route (`Config.Sidewalk`)
+
+Set the ATV `vehicleModel`, the `clearRadius` and the `minSpeed`/`maxSpeed` limits. Each entry in `routes` has its own `points` (checkpoints, driven in any order); copy a block to add a sidewalk route. The included Legion Square coordinates are approximate, so check them in-game and adjust.
+
+### Patrol, bookings and speed
+
+- `Config.RoadPatrol`: `cellSize`, `cooldownMinutes` before a cell pays again, `sectionsPerPaycheck`, and `maxShiftSeconds`.
+- `Config.Speed`: units (`useKmh`) and the `min`/`max` plowing speeds.
+- `Config.Booking`: command names, price limits, request expiry, active requests per player, and the `lotSizes` list (radius and required coverage). Add a size by copying a `lotSizes` block.
+- `Config.Job.allowedJobs`: which jobs can plow. Add or remove job names here.
+- `Config.Controls`: plow keys. `Config.Blips` and `Config.HUD`: map icons and the on-screen HUD.
+
+### Payouts (`config/server.lua`)
+
+`RouteSectionPay`, `RouteBonusPay`, `PatrolIntervalPay` and `PatrolBonusPay` are `{ min, max }` ranges. `Account` is the account paid, `Bail` is the refundable deposit (0 disables it), and `BookingAccount` is the account used for booking payments.
+
 ## Configuration
 
 All options are plain Lua tables you can edit without touching the scripts. Restart the resource (`ensure ks_snowplow`) after changes.
