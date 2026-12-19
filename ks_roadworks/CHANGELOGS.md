@@ -1,5 +1,9 @@
 # Changelog - ks_roadworks
 
+## v1.1.0
+- Added a speed lock for the roadworks vehicles (the spawn names in `Config.Vehicles`): capped at 75 km/h on highways/freeways and 35 km/h on city streets.
+- Added `Config.SpeedLimit` (limits, highway street patterns, exact street lists, extra models) and `client/speedlimit.lua`.
+
 ## v1.0.0
 - Added the `/roadworks` props menu: cones, barriers, signs, lights and equipment placed with a ghost preview, server-spawned and validated (limits, distance, rate), with pick-up and removal rules.
 - The props menu requires the roadworks job; other players see "You Must Work for the Roads Department to use these items" and the menu does not open (`Config.Props.requireJob`).

@@ -1,6 +1,6 @@
 # ks_roadworks
 
-A duty-based roadworks job for Your Info Here on **Qbox/QBX** (v1.0.0). Players clock on at a depot, pick a work area and a roadworks vehicle, complete task markers around the area, return to the depot, and are paid per task plus a completion bonus.
+A duty-based roadworks job for Your Info Here on **Qbox/QBX** (v1.1.0). Players clock on at a depot, pick a work area and a roadworks vehicle, complete task markers around the area, return to the depot, and are paid per task plus a completion bonus.
 
 See [CHANGELOGS.md](CHANGELOGS.md) for release history.
 
@@ -101,6 +101,12 @@ Opens a menu of cones, barriers, signs, lights and equipment. Pick a prop and pl
 
 On start the console prints the version and whether a newer public release exists. It re-checks every `intervalHours` and reports again only when an update is available. Run `ks_roadworks_version` to check on demand. Configure with `ServerConfig.VersionCheck` (`enabled = false` disables it).
 
+## Speed lock
+
+Vehicles whose spawn name is listed in `Config.Vehicles` (plus `Config.SpeedLimit.extraModels`) are physically limited while a player drives them: **75 km/h on highways, freeways and interstates, 35 km/h on every other road**. The cap is applied with `SetVehicleMaxSpeed`, so players cannot exceed it, and it is removed when they leave the vehicle. Other vehicles are never limited.
+
+Highways are detected by street name: a street whose name contains any entry of `highwayPatterns` ('fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate') is a highway. Add exact names to `highwayStreets` or `cityStreets` to override. Configure `highway`, `city`, `enabled` and `extraModels` under `Config.SpeedLimit` in `config/shared.lua`; set `enabled = false` to turn it off. Moving from a highway onto a city street brings the vehicle down to the lower cap.
+
 ## Customizing depots, vehicles, contracts and areas
 
 Everything below lives in `config/shared.lua`. Edit the file, save, then run `ensure ks_roadworks` (or restart the server). Each entry is a plain Lua table: copy an existing block to add one, delete a block to remove one. Every `id` must be unique.
@@ -164,6 +170,7 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 | `Config.Areas` | Work areas and their task locations, linked to contracts. |
 | `Config.HUD` | `enabled` toggles the on-screen HUD. |
 | `Config.Blips` | Sprite, color, and scale for depot, task, and return blips. |
+| `Config.SpeedLimit` | Speed lock: `enabled`, `highway`/`city` km/h, `highwayPatterns`, `highwayStreets`, `cityStreets`, `extraModels`. |
 | `Config.Controls` | `interact` key. |
 | `Config.Limits` | `taskDistance`, `depotDistance` (validation distances) and `maxShiftSeconds`. |
 | `Config.Props` | `/roadworks` props menu: command, `requireJob`, limits, distances, lifetime, categories and models. |
