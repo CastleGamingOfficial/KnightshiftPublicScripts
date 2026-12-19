@@ -1,5 +1,27 @@
 {
   "brand_title": "Your Info Here Travaux routiers",
   "depot_prompt": "[E] Dépôt des travaux routiers",
-  "task_prompt": "[E] Effectuer la tâche de travaux routiers"
+  "task_prompt": "[E] Effectuer la tâche de travaux routiers",
+  "props_menu_title": "Accessoires de chantier",
+  "props_placed_count": "Accessoires posés : %s/%s",
+  "props_category_count": "%s accessoires",
+  "props_pickup_title": "Ramasser l'accessoire le plus proche",
+  "props_pickup_desc": "Retirez l'accessoire le plus proche que vous pouvez ramasser.",
+  "props_remove_all_title": "Retirer tous mes accessoires",
+  "props_remove_all_confirm": "Retirer les %s accessoires que vous avez posés ?",
+  "props_placing_hint": "**%s**  \n[←/→] Pivoter  \n[ENTRÉE] Poser  \n[RETOUR ARRIÈRE] Terminé",
+  "props_placing_invalid": "**%s**  \nVisez une surface proche  \n[RETOUR ARRIÈRE] Annuler",
+  "props_placed": "%s posé (%s/%s).",
+  "props_picked_up": "%s ramassé.",
+  "props_removed_all": "%s accessoires retirés.",
+  "props_none_nearby": "Aucun accessoire à ramasser à proximité.",
+  "props_err_disabled": "Le menu des accessoires de chantier est indisponible.",
+  "props_err_job": "Vous devez travailler pour le département des routes pour utiliser ces objets",
+  "props_err_invalid": "Demande d'accessoire invalide.",
+  "props_err_too_far": "Cet endroit est trop éloigné.",
+  "props_err_cooldown": "Doucement.",
+  "props_err_limit": "Vous avez atteint la limite de %s accessoires posés.",
+  "props_err_spawn": "L'accessoire n'a pas pu être posé.",
+  "props_err_in_vehicle": "Sortez de votre véhicule pour poser des accessoires.",
+  "props_err_duty": "Vous devez être en service au département des routes pour utiliser ces objets."
 }

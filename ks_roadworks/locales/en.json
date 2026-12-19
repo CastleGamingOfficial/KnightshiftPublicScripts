@@ -1,5 +1,27 @@
 {
   "brand_title": "Your Info Here Roadworks",
   "depot_prompt": "[E] Roadworks Depot",
-  "task_prompt": "[E] Complete Roadworks Task"
+  "task_prompt": "[E] Complete Roadworks Task",
+  "props_menu_title": "Roadworks Props",
+  "props_placed_count": "Placed props: %s/%s",
+  "props_category_count": "%s props",
+  "props_pickup_title": "Pick up nearest prop",
+  "props_pickup_desc": "Remove the closest prop you are allowed to pick up.",
+  "props_remove_all_title": "Remove all my props",
+  "props_remove_all_confirm": "Remove all %s props you placed?",
+  "props_placing_hint": "**%s**  \n[←/→] Rotate  \n[ENTER] Place  \n[BACKSPACE] Done",
+  "props_placing_invalid": "**%s**  \nAim at a nearby surface  \n[BACKSPACE] Cancel",
+  "props_placed": "Placed %s (%s/%s).",
+  "props_picked_up": "Picked up %s.",
+  "props_removed_all": "Removed %s props.",
+  "props_none_nearby": "No removable prop nearby.",
+  "props_err_disabled": "The roadworks props menu is unavailable.",
+  "props_err_job": "You Must Work for the Roads Department to use these items",
+  "props_err_invalid": "Invalid prop request.",
+  "props_err_too_far": "That spot is too far away.",
+  "props_err_cooldown": "Slow down.",
+  "props_err_limit": "You have reached the limit of %s placed props.",
+  "props_err_spawn": "The prop could not be placed.",
+  "props_err_in_vehicle": "Get out of your vehicle to place props.",
+  "props_err_duty": "You must be on duty with the Roads Department to use these items."
 }

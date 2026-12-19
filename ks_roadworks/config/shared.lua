@@ -157,3 +157,62 @@ Config.Limits = {
     depotDistance = 35.0,
     maxShiftSeconds = 1800,
 }
+
+-- Roadworks props menu (/roadworks). Models that do not exist in your game build are hidden automatically.
+Config.Props = {
+    enabled = true,
+    command = 'roadworks',
+    requireJob = true,         -- true = only the roadworks job (Config.Job.name) can use the menu; false = any citizen
+    maxPerPlayer = 25,         -- Props one player can have placed at once
+    maxPlaceDistance = 12.0,   -- Max distance from the player when placing
+    pickupDistance = 4.0,      -- Max distance from the player when picking up
+    lifetimeMinutes = 60,      -- Auto-remove placed props after this long (0 = never)
+    removeOnDisconnect = true, -- Remove a player's props when they leave
+    jobCanRemoveAny = true,    -- On-duty roadworks workers may pick up anyone's props
+    adminAce = 'ks_roadworks.props.admin', -- ACE that may pick up anyone's props
+    categories = {
+        {
+            id = 'cones', label = 'Cones', icon = 'triangle-exclamation',
+            items = {
+                { id = 'cone_large', label = 'Traffic Cone (Large)', model = 'prop_roadcone02a' },
+                { id = 'cone_medium', label = 'Traffic Cone (Medium)', model = 'prop_roadcone02b' },
+                { id = 'cone_small', label = 'Traffic Cone (Small)', model = 'prop_roadcone01a' },
+            },
+        },
+        {
+            id = 'barriers', label = 'Barriers', icon = 'road-barrier',
+            items = {
+                { id = 'barrier_work_a', label = 'Work Barrier', model = 'prop_barrier_work01a' },
+                { id = 'barrier_work_b', label = 'Work Barrier (Striped)', model = 'prop_barrier_work05' },
+                { id = 'barrier_work_c', label = 'Work Barrier (Long)', model = 'prop_barrier_work06a' },
+                { id = 'barrier_plastic', label = 'Plastic Barrier', model = 'prop_mp_barrier_02b' },
+                { id = 'barrier_concrete', label = 'Concrete Barrier', model = 'prop_barier_conc_01a' },
+            },
+        },
+        {
+            id = 'signs', label = 'Signs', icon = 'sign-hanging',
+            items = {
+                { id = 'sign_construction', label = 'Construction Sign', model = 'prop_consign_01b' },
+                { id = 'sign_road', label = 'Road Sign', model = 'prop_sign_road_01a' },
+                { id = 'traffic_divider', label = 'Traffic Divider', model = 'prop_trafficdiv_01' },
+            },
+        },
+        {
+            id = 'lights', label = 'Lights', icon = 'lightbulb',
+            items = {
+                { id = 'worklight_a', label = 'Work Light', model = 'prop_worklight_01a' },
+                { id = 'worklight_b', label = 'Tripod Work Light', model = 'prop_worklight_03b' },
+                { id = 'warning_light', label = 'Warning Light', model = 'prop_warninglight_01' },
+            },
+        },
+        {
+            id = 'equipment', label = 'Equipment', icon = 'screwdriver-wrench',
+            items = {
+                { id = 'generator', label = 'Generator', model = 'prop_generator_03b' },
+                { id = 'cement_bags', label = 'Cement Bags', model = 'prop_cementbags01' },
+                { id = 'skip', label = 'Skip Bin', model = 'prop_skip_01a' },
+                { id = 'portaloo', label = 'Portable Toilet', model = 'prop_portaloo_01a' },
+            },
+        },
+    },
+}

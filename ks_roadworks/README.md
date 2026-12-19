@@ -1,6 +1,6 @@
 # ks_roadworks
 
-A duty-based roadworks job for Your Info Here on **Qbox/QBX**. Players clock on at a depot, pick a work area and a roadworks vehicle, complete task markers around the area, return to the depot, and are paid per task plus a completion bonus.
+A duty-based roadworks job for Your Info Here on **Qbox/QBX** (v1.0.0). Players clock on at a depot, pick a work area and a roadworks vehicle, complete task markers around the area, return to the depot, and are paid per task plus a completion bonus.
 
 See [CHANGELOGS.md](CHANGELOGS.md) for release history.
 
@@ -87,6 +87,20 @@ The key must match the job name in `jobs.lua`; the value is the label shown in t
 
 Vehicles include the GTA construction dump truck, bulldozer, tipper, cement mixer, and utility trucks.
 
+## Roadworks props (`/roadworks`)
+
+Opens a menu of cones, barriers, signs, lights and equipment. Pick a prop and place it with a ghost preview: aim, rotate with the left/right arrows, `ENTER` to place (repeatable), `BACKSPACE` to finish. The menu can also pick up the nearest prop or remove all of yours.
+
+- Players without the roadworks job see "You Must Work for the Roads Department to use these items" and the menu does not open. Set `Config.Props.requireJob = false` to allow everyone.
+- The server spawns the props, so everyone sees them, and validates model, distance, per-player limit and rate.
+- Owners can pick up their props; on-duty workers (`jobCanRemoveAny`) and the ACE `ks_roadworks.props.admin` can pick up anyone's.
+- Props are removed on owner disconnect, after `lifetimeMinutes`, and when the resource stops.
+- Prop models missing from your game build are hidden. Verify model names in-game.
+
+## Version check
+
+On start the console prints the version and whether a newer public release exists. It re-checks every `intervalHours` and reports again only when an update is available. Run `ks_roadworks_version` to check on demand. Configure with `ServerConfig.VersionCheck` (`enabled = false` disables it).
+
 ## Customizing depots, vehicles, contracts and areas
 
 Everything below lives in `config/shared.lua`. Edit the file, save, then run `ensure ks_roadworks` (or restart the server). Each entry is a plain Lua table: copy an existing block to add one, delete a block to remove one. Every `id` must be unique.
@@ -132,6 +146,7 @@ Each area links to a contract with `contractId` and lists its `tasks`:
 - `Config.Job`: job name, and whether the job and duty are required.
 - `Config.Limits`: how close players must be to tasks and depots, and the maximum shift length.
 - `Config.Blips`, `Config.HUD`, `Config.Controls`: map icons, the on-screen HUD and the interact key.
+- `Config.Props`: the `/roadworks` props menu command, limits, and which props are offered.
 
 ## Configuration
 
@@ -151,6 +166,7 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 | `Config.Blips` | Sprite, color, and scale for depot, task, and return blips. |
 | `Config.Controls` | `interact` key. |
 | `Config.Limits` | `taskDistance`, `depotDistance` (validation distances) and `maxShiftSeconds`. |
+| `Config.Props` | `/roadworks` props menu: command, `requireJob`, limits, distances, lifetime, categories and models. |
 
 ### `config/server.lua`
 
@@ -158,22 +174,22 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 |---|---|
 | `ServerConfig.PlatePrefix` | Plate prefix for spawned vehicles. |
 | `ServerConfig.Webhook` | Discord webhook URL; leave empty to disable logs. |
+| `ServerConfig.VersionCheck` | Console version/update check (`enabled`, `intervalHours`). |
 
 ### Locales
 
 `locales/en.json` and `locales/fr.json` hold the translatable UI strings. Set the language with `setr ox:locale fr` in `server.cfg` (falls back to English). Copy `en.json` to add another language. Note: some server-side error messages are currently written in English in the code.
 
-## File layout
+## Layout
 
 ```text
 ks_roadworks/
-├── client/main.lua
-├── config/
-│   ├── server.lua
-│   └── shared.lua
-├── locales/
-│   ├── en.json
-│   └── fr.json
-├── server/main.lua
+├── client/        main.lua, props.lua
+├── config/        shared.lua, server.lua
+├── locales/       en.json, fr.json
+├── server/        main.lua, props.lua, version.lua
+├── tests/         props_server.lua, version_check.lua
 └── fxmanifest.lua
 ```
+
+Tests run from the repository root, e.g. `lua5.4 ks_roadworks/tests/props_server.lua`.

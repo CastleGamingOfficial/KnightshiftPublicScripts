@@ -1,5 +1,11 @@
 # Changelog - ks_roadworks
 
+## v1.0.0
+- Added the `/roadworks` props menu: cones, barriers, signs, lights and equipment placed with a ghost preview, server-spawned and validated (limits, distance, rate), with pick-up and removal rules.
+- The props menu requires the roadworks job; other players see "You Must Work for the Roads Department to use these items" and the menu does not open (`Config.Props.requireJob`).
+- Added a console version and update check against the latest public GitHub release, with the `ks_roadworks_version` command.
+- Added `Config.Props`, `ServerConfig.VersionCheck`, and English/French strings for the props menu.
+
 ## v0.3.1
 - Added a French locale (`locales/fr.json`). Only the three UI strings that use the locale system are translated; server-side error messages are still English.
 
