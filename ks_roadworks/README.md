@@ -132,7 +132,6 @@ Each area links to a contract with `contractId` and lists its `tasks`:
 - `Config.Job`: job name, and whether the job and duty are required.
 - `Config.Limits`: how close players must be to tasks and depots, and the maximum shift length.
 - `Config.Blips`, `Config.HUD`, `Config.Controls`: map icons, the on-screen HUD and the interact key.
-- `Config.Props`: the `/roadworks` props menu command, limits, and which props are offered.
 
 ## Configuration
 
