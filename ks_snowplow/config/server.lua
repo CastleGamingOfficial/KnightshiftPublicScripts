@@ -1,0 +1,22 @@
+svConfig = {}
+
+-- YOUR INFO HERE: optional Discord webhook URL for completed snowplow shift logs (leave blank to disable)
+svConfig.Webhook = ''
+-- YOUR INFO HERE: name shown as the webhook sender
+svConfig.WebhookName = 'Your Info Here'
+svConfig.WebhookColor = 3447003
+
+svConfig.Account = 'cash' -- 'cash' | 'bank' | 'crypto'
+svConfig.Bail = 500       -- Refundable deposit taken on shift start (0 to disable)
+svConfig.PlatePrefix = 'YOUR' -- YOUR INFO HERE: 4-char plate prefix + 4 digits
+
+-- Assigned Route payouts
+svConfig.RouteSectionPay = { min = 110, max = 160 }   -- Paid per road checkpoint cleared
+svConfig.RouteBonusPay = { min = 1200, max = 1800 }   -- Paid when returning the truck after a route
+
+-- Statewide Road Patrol payouts
+svConfig.PatrolIntervalPay = { min = 450, max = 700 } -- Paid every Config.RoadPatrol.sectionsPerPaycheck cells
+svConfig.PatrolBonusPay = { min = 800, max = 1400 }   -- Paid when returning the truck after meeting quota
+
+-- Business plow bookings
+svConfig.BookingAccount = 'bank' -- Account the requester pays from (held in escrow until the job ends)

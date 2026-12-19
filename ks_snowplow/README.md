@@ -1,0 +1,138 @@
+# ks_snowplow
+
+A snowplow operations resource for Your Info Here on **Qbox/QBX**: assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
+
+See [CHANGELOGS.md](CHANGELOGS.md) for release history.
+
+## Requirements
+
+- FiveM server with [Qbox/QBX](https://github.com/Qbox-project) (`qbx_core`)
+- [ox_lib](https://github.com/overextended/ox_lib)
+- Snowplow vehicle models (the vehicle extras rely on the naming of the configured custom vehicles; update `Config.Vehicles` and the extra indexes if yours differ)
+- Optional: `ox_target` (default target mode; text UI is the fallback), `qbx_vehiclekeys`, Renewed-Weathersync (snow weather payout multiplier)
+
+## Installation
+
+1. Copy this folder into your server's `resources` directory as `ks_snowplow`.
+2. Start it after its dependencies:
+
+   ```cfg
+   ensure ox_lib
+   ensure qbx_core
+   ensure ks_snowplow
+   ```
+
+3. Add the `snowplow` job (or use `tow` / `trucker`) in QBX, unless `Config.Job.requireJob` is disabled.
+
+## How it works
+
+### Player flow
+
+1. Go on duty with an allowed job and visit a snowplow depot.
+2. Open the depot menu and select a snowplow unit (a deposit is taken and refunded on return).
+3. Choose an assignment: a regional route, statewide road patrol, or a sidewalk route (ATV only).
+4. Raise, lower, or angle the plow with the controls and drive within the plowing speed limits.
+5. Meet the route or patrol requirement and return to a depot to finish.
+
+### Assignment modes
+
+| Mode | Behavior |
+|---|---|
+| Assigned route | Sequence of road checkpoints, snapped to nearby road nodes. Each cleared section pays a random amount in its configured range. |
+| Sidewalk route | Snowplow ATV clears sidewalk checkpoints at a lower speed, then returns to a depot. Pays the configured section and completion amounts. |
+| Statewide road patrol | Clear unique road grid cells across San Andreas. Each cell has a cooldown before it can pay again. |
+
+The server validates everything: job and duty, vehicle ownership, distance to each checkpoint, driver seat and speed (sidewalks), and prevents repeat payment for the same section or recently cleared patrol cells.
+
+### Minimap route highlights (experimental)
+
+Assigned road and sidewalk routes highlight the nearest road segment for each uncleared sector on the minimap and map. Sectors can be cleared in any order; each highlight and checkpoint blip disappears once the server accepts it. No GPS waypoint is set, and nothing is drawn on the in-world road.
+
+Limitations: the game may not load distant road nodes until you are closer, and a nearby segment does not represent the entire route. Sidewalk coordinates (Legion Square) are approximate and may need adjusting. Patrol and bookings have no overlay.
+
+Set `Config.RouteSettings.highlight = false` to show only checkpoint blips; `highlightColor` and `highlightWidth` tune the look.
+
+### Sidewalk plowing
+
+The Snowplow ATV is reserved for sidewalk routes (not road routes, patrol, or bookings). Drive through each checkpoint in any order at the configured sidewalk speed, then return to a depot. Configure it under `Config.Sidewalk`. Clearing records progress and plays the spray effect; it does not remove GTA's snow or create snowbanks.
+
+### Business plow bookings
+
+- `/plowrequest`: choose a lot size, set a payment, and optionally book a specific on-duty operator. Payment is taken from the bank up front and held in escrow.
+- `/plowjobs` (or **Booked Plow Jobs** in the depot menu): operators accept a job and drive an eligible road snowplow over the lot until coverage is met, then receive the escrowed payment.
+- Requests can be cancelled for a full refund until an operator accepts. Unaccepted requests expire after `Config.Booking.expireMinutes` and are refunded (pending refunds for offline players are held in memory only).
+
+### Controls
+
+| Action | Default key |
+|---|---|
+| Raise plow | `NUMPAD8` |
+| Lower plow | `NUMPAD2` |
+| Angle plow left | `NUMPAD4` |
+| Angle plow right | `NUMPAD6` |
+
+## Configuration
+
+All options are plain Lua tables you can edit without touching the scripts. Restart the resource (`ensure ks_snowplow`) after changes.
+
+### `config/shared.lua`
+
+| Option | What it controls |
+|---|---|
+| `Config.ServerName` | Server name used in branding. |
+| `Config.Job` | `requireJob`, `allowedJobs` (add any job name), `requireDuty`, `alwaysShowBlip`. |
+| `Config.Target` | `'ox_target'`, `'qb-target'`, or `'textui'`. |
+| `Config.Speed` | `useKmh` (false = mph), plowing `min` and `max` speed. |
+| `Config.WeatherBonus` | `enabled` and pay `multiplier` during snow (Renewed-Weathersync). |
+| `Config.RoadPatrol` | `enabled`, `cellSize`, `cooldownMinutes`, `sectionsPerPaycheck`, `minSectionsToFinish`, `maxShiftSeconds`. |
+| `Config.RouteSettings` | `clearRadius`, and the minimap overlay: `highlight` (on/off), `highlightColor`, `highlightWidth`. |
+| `Config.Sidewalk` | `enabled`, ATV `vehicleModel`, `clearRadius`, `minSpeed`/`maxSpeed`, and sidewalk `routes` (checkpoints). |
+| `Config.Particles` | Spray effect `enabled`, `asset`, `effect`, `scale`. |
+| `Config.HUD` | `enabled` toggles the on-screen HUD. |
+| `Config.Blips` | Sprite, color, and scale for depot, checkpoint, return, and vehicle blips. |
+| `Config.Vehicles` | Plow models, labels, and `plowExtra` / `angleExtras` indexes for your vehicle pack. |
+| `Config.Controls` | `raise`, `lower`, `left`, `right` keys. |
+| `Config.Stations` | Depots: coordinates, labels, and vehicle spawn points. |
+| `Config.Routes` | Road routes: id, label, description, `maxSpeed`, and `points`. Add your own routes. |
+| `Config.Booking` | `enabled`, `requestCommand`, `jobsCommand`, `expireMinutes`, `maxActivePerPlayer`, `price` range, `cellSize`, `minSpeed`, `lotSizes` (radius and required coverage). |
+
+### `config/server.lua`
+
+| Option | What it controls |
+|---|---|
+| `svConfig.Webhook` / `WebhookName` / `WebhookColor` | Discord shift logs; leave `Webhook` empty to disable. |
+| `svConfig.Account` | Payout account: `'cash'`, `'bank'`, or `'crypto'`. |
+| `svConfig.Bail` | Refundable vehicle deposit (`0` disables). |
+| `svConfig.PlatePrefix` | 4-character plate prefix. |
+| `svConfig.RouteSectionPay` / `RouteBonusPay` | Pay ranges per route section and completion bonus. |
+| `svConfig.PatrolIntervalPay` / `PatrolBonusPay` | Pay ranges for patrol paychecks and the completion bonus. |
+| `svConfig.BookingAccount` | Account bookings are paid from (held in escrow). |
+
+### Locales
+
+`locales/en.json` and `locales/fr.json` hold all UI text. Set the language with `setr ox:locale fr` in `server.cfg` (falls back to English). Copy `en.json` to add another language.
+
+## Tests
+
+Mocked Lua tests are in `tests/`. From the directory containing the `ks_snowplow` folder, run for example `lua5.4 ks_snowplow/tests/sidewalk_server.lua`.
+
+## File layout
+
+```text
+ks_snowplow/
+├── client/
+│   ├── booking.lua
+│   ├── main.lua
+│   └── route_map.lua
+├── config/
+│   ├── server.lua
+│   └── shared.lua
+├── locales/
+│   ├── en.json
+│   └── fr.json
+├── server/
+│   ├── booking.lua
+│   └── main.lua
+├── tests/
+└── fxmanifest.lua
+```
