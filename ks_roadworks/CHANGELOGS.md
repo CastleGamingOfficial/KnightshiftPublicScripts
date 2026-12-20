@@ -1,7 +1,16 @@
 # Changelog - ks_roadworks
 
-## v1.1.1
+## v1.2.2
 - Speed lock now uses mph: `Config.SpeedLimit.unit = 'mph'` (default) with 45 mph on highways and 25 mph on other roads. Set `unit = 'kmh'` to use km/h.
+
+## v1.2.1
+- Rebalanced contract pay to be more realistic: `perTask` and `completionBonus` are roughly 7x lower (e.g. Pothole Repair $150 per task, $300 bonus).
+- Fixed the speed lock not holding: it now also sets `SetEntityMaxSpeed` and clamps the forward speed every frame while above the cap (downhill and boosts no longer exceed it).
+
+## v1.2.0
+- Added a management boss menu: bosses of the job can hire nearby players and fire employees (online or offline, below their own grade).
+- Added a locker room (personal or shared `ox_inventory` stash) and a job garage (take out or store the job's `Config.Vehicles` models).
+- All three locations are set with coordinates in `Config.Management`; English and French strings included.
 
 ## v1.1.0
 - Added a speed lock for the roadworks vehicles (the spawn names in `Config.Vehicles`): capped at 75 km/h on highways/freeways and 35 km/h on city streets.

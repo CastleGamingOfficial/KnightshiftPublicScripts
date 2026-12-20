@@ -48,22 +48,22 @@ Config.Contracts = {
         id = 'potholes',
         label = 'Pothole Repair',
         description = 'Patch potholes across downtown Los Santos.',
-        perTask = 1100,
-        completionBonus = 2200,
+        perTask = 150,
+        completionBonus = 300,
     },
     {
         id = 'markings',
         label = 'Road Marking',
         description = 'Repaint worn road markings.',
-        perTask = 950,
-        completionBonus = 1900,
+        perTask = 125,
+        completionBonus = 250,
     },
     {
         id = 'barriers',
         label = 'Barrier Repair',
         description = 'Replace damaged barriers and roadside safety equipment.',
-        perTask = 1250,
-        completionBonus = 2500,
+        perTask = 175,
+        completionBonus = 350,
     },
 }
 
@@ -159,6 +159,43 @@ Config.SpeedLimit = {
     highwayStreets = {}, -- exact street names to treat as highway, e.g. { 'Joshua Rd' }
     cityStreets = {},    -- exact street names forced to the city limit
     extraModels = {},    -- extra vehicle spawn names to limit besides Config.Vehicles
+}
+
+-- Management: boss menu (hire/fire), locker room and job garage. Move any location by changing its coords.
+-- Stand where you want it in-game, copy your coordinates and paste them here (garage.spawn is where the vehicle appears).
+-- YOUR INFO HERE: set the boss menu, locker and garage coordinates for your depots
+Config.Management = {
+    enabled = true,
+    job = 'roadworks',          -- Job managed here. Only its members can use the locker room and garage; only its bosses the boss menu.
+    label = 'Roads Department',
+    interactDistance = 2.0,   -- How close players must be to use a location
+    hire = {
+        grade = 0,            -- Grade new hires start at
+        maxDistance = 5.0,    -- The new hire must be this close to the boss
+    },
+    bossMenu = {
+        enabled = true,
+        label = 'Roads Department Management',
+        coords = vector3(158.00, -3208.00, 5.91),
+        blip = { sprite = 351, color = 5, scale = 0.7 }, -- Remove this line to hide the blip
+    },
+    locker = {
+        enabled = true,       -- Needs ox_inventory
+        label = 'Roads Department Locker Room',
+        coords = vector3(158.00, -3214.00, 5.91),
+        personal = true,      -- true = one stash per player, false = one shared stash
+        slots = 50,
+        weight = 100000,
+        blip = { sprite = 366, color = 5, scale = 0.7 },
+    },
+    garage = {
+        enabled = true,
+        label = 'Roads Department Garage',
+        coords = vector3(147.00, -3204.00, 5.91),
+        spawn = vector4(141.12, -3200.00, 5.85, 267.5),    -- Where the vehicle appears
+        returnDistance = 15.0, -- How close the vehicle must be to the garage to store it
+        blip = { sprite = 357, color = 5, scale = 0.7 },
+    },
 }
 
 Config.Controls = {

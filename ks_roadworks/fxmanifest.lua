@@ -4,7 +4,7 @@ game 'gta5'
 name 'ks_roadworks'
 author 'KnightshiftRP'
 description 'Standalone Roadworks Job'
-version '1.1.1'
+version '1.2.2'
 
 ox_lib 'locale'
 
@@ -17,6 +17,7 @@ shared_scripts {
 
 client_scripts {
     'client/speedlimit.lua',
+    'client/management.lua',
     '@qbx_core/modules/playerdata.lua',
     'client/main.lua',
     'client/props.lua',
@@ -26,6 +27,7 @@ server_scripts {
     'config/server.lua',
     'server/main.lua',
     'server/props.lua',
+    'server/management.lua',
     'server/version.lua',
 }
 
